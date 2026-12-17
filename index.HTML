@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snakes & Ladders 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        🐍 BOARD<span>VERSE</span>
+    </a>
+
+    <div class="top-pill">
+        <span class="live-dot"></span>
+        ADVENTURE MODE
+    </div>
+
+    <button class="icon-button" id="soundBtn">
+        ♫ <span id="soundText">SOUND ON</span>
+    </button>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section class="hero" id="homeScreen">
+
+        <div class="hero-copy">
+            <p class="eyebrow">
+                THE CLASSIC GAME • REIMAGINED
+            </p>
+
+            <h1>
+                <span class="green-word">SNAKES</span>
+                <span class="and-word">AND</span>
+                <span class="gold-word">LADDERS</span>
+            </h1>
+
+            <p class="tagline">
+                Climb higher. Dodge the snakes.
+                <strong>Own the board.</strong>
+            </p>
+
+            <div class="hero-actions">
+                <button class="primary-btn" id="startBtn">
+                    ▶ START GAME
+                </button>
+
+                <button class="secondary-btn" id="howBtn">
+                    HOW TO PLAY ↗
+                </button>
+            </div>
+
+            <div class="mini-stats">
+                <div><strong>2</strong><span>PLAYERS</span></div>
+                <div><strong>100</strong><span>SQUARES</span></div>
+                <div><strong>∞</strong><span>FUN</span></div>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="orbit orbit-a"></div>
+            <div class="orbit orbit-b"></div>
+            <div class="floating-die">⚄</div>
+            <div class="snake-art">🐍</div>
+            <div class="ladder-art">╱╱╱<br>╱╱╱<br>╱╱╱</div>
+            <div class="hero-platform"></div>
+            <div class="spark spark-one">✦</div>
+            <div class="spark spark-two">✧</div>
+        </div>
+
+    </section>
+
+    <!-- GAME PAGE -->
+    <section class="game-section hidden" id="gameScreen">
+
+        <div class="game-heading">
+            <div>
+                <p class="eyebrow">THE ADVENTURE BEGINS</p>
+                <h2>THE GAME BOARD</h2>
+            </div>
+
+            <button class="secondary-btn small-btn" id="homeBtn">
+                ← MAIN MENU
+            </button>
+        </div>
+
+        <div class="game-layout">
+
+            <div class="board-wrap">
+                <div class="board-topline">
+                    <span>LEVEL 01</span>
+                    <span>FINISH: SQUARE 100</span>
+                </div>
+
+                <div class="board" id="board"></div>
+
+                <div class="board-legend">
+                    <span>🪜 LADDER</span>
+                    <span>🐍 SNAKE</span>
+                </div>
+            </div>
+
+            <aside class="game-panel">
+
+                <div class="turn-card">
+                    <p class="panel-label">CURRENT TURN</p>
+
+                    <div class="turn-player">
+                        <span class="player-dot" id="turnDot"></span>
+                        <strong id="turnName">PLAYER 1</strong>
+                    </div>
+
+                    <p class="turn-hint" id="turnHint">
+                        Roll the dice to begin your climb.
+                    </p>
+                </div>
+
+                <div class="dice-card">
+                    <p class="panel-label">YOUR DICE</p>
+
+                    <div class="die" id="die">⚄</div>
+
+                    <button class="roll-btn" id="rollBtn">
+                        ROLL DICE 🎲
+                    </button>
+
+                    <p class="dice-result" id="diceResult">
+                        Ready when you are!
+                    </p>
+                </div>
+
+                <div class="players-card">
+                    <p class="panel-label">PLAYER POSITIONS</p>
+
+                    <div class="player-row">
+                        <span class="player-dot p1"></span>
+                        PLAYER 1
+                        <strong id="p1Position">START</strong>
+                    </div>
+
+                    <div class="player-row">
+                        <span class="player-dot p2"></span>
+                        PLAYER 2
+                        <strong id="p2Position">START</strong>
+                    </div>
+                </div>
+
+                <button class="reset-btn" id="resetBtn">
+                    ↻ RESTART GAME
+                </button>
+
+            </aside>
+        </div>
+    </section>
+
+</main>
+
+<!-- HOW TO PLAY POPUP -->
+<div class="modal hidden" id="howModal">
+
+    <div class="modal-card">
+        <button class="modal-close" id="closeHow">×</button>
+
+        <p class="eyebrow">QUICK GUIDE</p>
+        <h2>HOW TO PLAY</h2>
+
+        <ol>
+            <li>Two players take turns rolling the dice.</li>
+            <li>Move forward according to your dice number.</li>
+            <li>Climb up when you land on a ladder.</li>
+            <li>Slide down when you land on a snake.</li>
+            <li>Reach square 100 exactly to win!</li>
+        </ol>
+
+        <button class="primary-btn modal-start" id="modalStart">
+            LET'S PLAY ▶
+        </button>
+    </div>
+
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<footer>
+    © 2026 BOARDVERSE • ROLL THE DICE. MAKE YOUR MOVE.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
